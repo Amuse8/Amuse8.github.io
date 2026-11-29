@@ -56,6 +56,16 @@
     margin: 0.25rem 0;
 }
 
+.footer-info a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.footer-info a:hover {
+    color: #3879FF;
+}
+
 .footer-copyright {
     font-size: 0.875rem;
     color: #6b7280;
