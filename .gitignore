@@ -2,3 +2,5 @@
 tmp/
 .playwright-cli/
 serve.py
+AGENTS.md
+CLAUDE.md
