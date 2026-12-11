@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>WallWall</title>
+    <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c9135cc805184900afa12e495c18a237"}'></script>
+    <script src="/campaign.js"></script>
+</head>
+<body>
+<script>
+    (function () {
+        const stores = window.WallWallStores;
+        const english = new URLSearchParams(window.location.search).get('lang') === 'en';
+        const landing = new URL(english ? '/?lang=en' : '/ko/', window.location.origin);
+        if (stores.campaign) landing.searchParams.set('campaign', stores.campaign);
+        const playWeb = stores.playUrl(stores.campaign);
+
+        // Wait for load so the deferred analytics beacon is running before the page navigates away.
+        window.addEventListener('load', () => {
+            if (!/Android/i.test(navigator.userAgent)) {
+                window.location.replace(playWeb);
+                return;
+            }
+            const referrer = stores.playReferrer(stores.campaign);
+            const details = `details?id=${stores.playPackage}` + (referrer ? `&referrer=${encodeURIComponent(referrer)}` : '');
+            window.location.href = `intent://${details}#Intent;scheme=market;package=com.android.vending;` +
+                `S.browser_fallback_url=${encodeURIComponent(playWeb)};end`;
+            // An in-app browser that blocks an untapped app hand-off leaves this blank page showing.
+            setTimeout(() => {
+                if (!document.hidden) window.location.replace(landing.href);
+            }, 1500);
+        });
+    })();
+</script>
+</body>
+</html>
