@@ -17,8 +17,8 @@
         if (stores.campaign) landing.searchParams.set('campaign', stores.campaign);
         const playWeb = stores.playUrl(stores.campaign);
 
-        // Wait for load so the deferred analytics beacon is running before the page navigates away.
-        window.addEventListener('load', () => {
+        // The Cloudflare beacon sends the view in a timeout after load; an Android intent hand-off made before it drops the view.
+        window.addEventListener('load', () => setTimeout(() => {
             if (!/Android/i.test(navigator.userAgent)) {
                 window.location.replace(playWeb);
                 return;
@@ -31,7 +31,7 @@
             setTimeout(() => {
                 if (!document.hidden) window.location.replace(landing.href);
             }, 1500);
-        });
+        }, 300));
     })();
 </script>
 </body>
